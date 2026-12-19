@@ -7,6 +7,8 @@ import notFound from "./middleware/notFound.js";
 import healthRoutes from "./routes/healthRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import supplierRoutes from "./routes/supplierRoutes.js";
+import saleRoutes from "./routes/saleRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 
 const app = express();
 const port = Number(process.env.PORT) || 5000;
@@ -17,6 +19,8 @@ app.use(express.json());
 app.use("/api", healthRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/suppliers", supplierRoutes);
+app.use("/api/sales", saleRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
